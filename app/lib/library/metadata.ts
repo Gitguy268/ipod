@@ -1,9 +1,10 @@
+import { TagRep } from "./tag-rep.mjs";
 import { LibraryEntry, RawTags } from "./types";
 
 /** The parser is large, so it only loads once a folder is actually scanned. */
 const loadParser = () => import("music-metadata");
 
-/** Reads the text tags of a file. Returns undefined if the file can't be parsed. */
+/** Reads the text tags of a file. Falls back to its path if parsing fails. */
 export const readTags = async (
   entry: LibraryEntry
 ): Promise<RawTags | undefined> => {
@@ -12,21 +13,32 @@ export const readTags = async (
     const file = await entry.getFile();
     const { common, format } = await parseBlob(file, { skipCovers: true });
 
-    return {
-      title: common.title,
-      artist: common.artist,
+    const fixed = TagRep.repair({
+      ...common,
+      path: entry.path,
       albumArtist: common.albumartist,
-      album: common.album,
-      trackNumber: common.track.no,
-      discNumber: common.disk.no,
+    });
+    return {
+      title: fixed.title,
+      artist: fixed.artist,
+      albumArtist: fixed.albumArtist,
+      album: fixed.album,
+      trackNumber: fixed.track,
+      discNumber: common.disk.no ?? fixed.disc,
       durationMs: format.duration ? format.duration * 1000 : undefined,
-      genre: common.genre?.[0],
-      year: common.year,
+      genre: fixed.genre,
+      year: fixed.year ?? undefined,
       codec: format.codec,
     };
   } catch (error) {
     console.warn(`Unable to read tags: ${entry.path}`, error);
-    return undefined;
+    const fixed = TagRep.repair(entry.path);
+    return {
+      ...fixed,
+      year: fixed.year ?? undefined,
+      trackNumber: fixed.track,
+      discNumber: fixed.disc,
+    };
   }
 };
 
