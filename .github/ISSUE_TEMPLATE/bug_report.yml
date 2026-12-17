@@ -1,5 +1,5 @@
 name: Bug report
-description: Something doesn't work as described
+description: Something doesn't work the way it should
 labels: [bug]
 body:
   - type: textarea
@@ -12,17 +12,18 @@ body:
     id: steps
     attributes:
       label: Steps to reproduce
-      description: The exact `usb-llms` commands, if you can.
     validations:
       required: true
-  - type: textarea
-    id: doctor
-    attributes:
-      label: Output of `usb-llms status`
-      description: Remove anything private first.
-      render: text
   - type: input
-    id: version
+    id: browser
     attributes:
-      label: usb-llms version and OS
-      placeholder: 0.1.0 on Ubuntu 24.04 x64
+      label: Browser and operating system
+      placeholder: Firefox 150 on Windows 11
+    validations:
+      required: true
+  - type: input
+    id: library
+    attributes:
+      label: Your library
+      description: Rough size, file formats, and whether you picked the folder or dragged it in. Please don't attach music files.
+      placeholder: 800 songs, flac and mp3, dragged in
