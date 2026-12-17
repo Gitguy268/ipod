@@ -15,7 +15,7 @@ The iPod Classic in your browser, playing the music on your own computer.
 
 </div>
 
-This is a fork of Tanner Villarete's [iPod.js](https://github.com/tvillarete/ipod-classic-js). The original streams from Apple Music and Spotify; this version plays a music folder on your computer instead. The browser reads the files straight from disk and nothing is uploaded.
+This is a fork of Tanner Villarete's [iPod.js](https://github.com/tvillarete/ipod-classic-js). The original streams from Apple Music and Spotify. I replaced that with a library read from a music folder on your computer. The browser reads the files straight from disk and nothing is uploaded.
 
 ## Loading your music
 
