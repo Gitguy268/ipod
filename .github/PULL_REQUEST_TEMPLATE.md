@@ -1,10 +1,3 @@
-**What this changes**
+What does this change, and why?
 
-**Why**
-
-**How it was checked**
-
-- [ ] `pnpm type-check`, `pnpm lint`, `pnpm test` and `pnpm build` pass
-- [ ] Tried in a browser with a real or generated music folder
-- [ ] README and docs still match the behaviour
-- [ ] Any new image, font or dependency is licensed for this use and credited
+How did you test it? (The folder picker can't be tested automatically, so say which browser you tried.)

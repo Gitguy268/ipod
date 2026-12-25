@@ -9,6 +9,8 @@ const nextConfig = {
   reactStrictMode: false,
   output: "export",
   basePath: "/ipod",
+  // Stops `next dev` from writing AGENTS.md and CLAUDE.md into the project.
+  agentRules: false,
   turbopack: {},
   allowedDevOrigins: ["127.0.0.1", "localhost"],
   compiler: {
